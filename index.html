@@ -233,6 +233,26 @@ tr:last-child td{border-bottom:0}
 .cell:hover{background:var(--surface2)}
 .cell:focus{background:var(--surface);border-color:var(--accent);outline:0}
 .cell.n{text-align:right;font-variant-numeric:tabular-nums}
+.aish{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;background:var(--bg);max-width:640px;margin:0 auto;box-shadow:0 0 0 100vmax rgba(10,14,25,.45)}
+.aish[hidden]{display:none}
+.aih{display:flex;align-items:center;gap:10px;padding:calc(12px + env(safe-area-inset-top,0px)) 14px 12px;border-bottom:1px solid var(--line);background:var(--surface)}
+.aih b{font-family:var(--f-head);font-size:16px;flex:1}.aih small{display:block;font-weight:400;color:var(--muted);font-size:11.5px;margin-top:1px}
+.aimsgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.aim{max-width:86%;padding:10px 13px;border-radius:16px;font-size:14.5px;line-height:1.45;white-space:pre-wrap;word-wrap:break-word}
+.aim.u{align-self:flex-end;background:var(--accent);color:var(--accent-ink);border-bottom-right-radius:5px}
+.aim.a{align-self:flex-start;background:var(--surface);border:1px solid var(--line);border-bottom-left-radius:5px}
+.aim.t{align-self:flex-start;background:color-mix(in srgb,var(--good) 14%,var(--surface));border:1px solid color-mix(in srgb,var(--good) 40%,transparent);font-size:13px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.aim.t button{border:0;background:transparent;color:var(--accent);font-weight:700;font-size:13px;padding:0}
+.aim.t.undone{opacity:.55;text-decoration:line-through}
+.aim.dots i{display:inline-block;width:6px;height:6px;margin:0 2px;border-radius:50%;background:var(--muted);animation:aib 1s infinite}.aim.dots i:nth-child(2){animation-delay:.15s}.aim.dots i:nth-child(3){animation-delay:.3s}
+@keyframes aib{0%,80%,100%{opacity:.25}40%{opacity:1}}
+.aichips{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.aichips button{text-align:left;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:11px 13px;border-radius:14px;font-size:13.5px}
+.aiempty{color:var(--muted);font-size:13.5px;line-height:1.5;padding:4px 2px}
+.aiform{display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:var(--surface)}
+.aiform input{flex:1;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:22px;padding:11px 15px;font-size:16px;min-width:0}
+.aiform button{border:0;background:var(--accent);color:var(--accent-ink);border-radius:50%;width:44px;height:44px;display:grid;place-items:center;flex:none}
+.aiform button:disabled{opacity:.5}
 select.cell{appearance:auto;cursor:pointer;font-size:12.5px;color:var(--muted)}
 .dw{color:var(--w)}.dt{color:var(--t)}.da{color:var(--a)}.db{color:var(--b)}
 input[type=checkbox]{width:17px;height:17px;accent-color:var(--accent)}
@@ -512,7 +532,7 @@ section.card.lgrp{padding:0;overflow:hidden;border:1px solid var(--line)}
         <button class="iconbtn" data-act="mnext" aria-label="Próximo mês"></button>
         <button class="todaylink" data-act="mtoday" id="todayBtn" aria-label="Ir para o mês atual" hidden><span class="lg">Ir para o mês atual</span><span class="sm" aria-hidden="true">Hoje</span></button>
       </div>
-      <div style="display:flex;gap:8px;align-items:center"><button class="iconbtn" data-act="themeset" data-t="toggle" id="themeBtn" aria-label="Alternar modo noturno"></button><button class="iconbtn" data-act="nav" data-v="ajustes" id="setBtn" aria-label="Ajustes" hidden></button><button class="btn" data-act="add" id="addBtn"></button></div>
+      <div style="display:flex;gap:8px;align-items:center"><button class="iconbtn" data-act="ai" id="aiBtn" aria-label="Assistente"></button><button class="iconbtn" data-act="themeset" data-t="toggle" id="themeBtn" aria-label="Alternar modo noturno"></button><button class="iconbtn" data-act="nav" data-v="ajustes" id="setBtn" aria-label="Ajustes" hidden></button><button class="btn" data-act="add" id="addBtn"></button></div>
     </header>
     <div id="view"></div>
   </main>
@@ -577,6 +597,7 @@ var ICONS={
  home:'<path d="M3 11l9-8 9 8M5 10v10h14V10"/>',
  card:'<rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/>',
  list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
+ spark:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/>',
  gear:'<path d="M4 6h8M18 6h2M4 12h2M10 12h10M4 18h10M18 18h2"/><circle cx="15" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="16" cy="18" r="2"/>',
  plus:'<path d="M12 5v14M5 12h14"/>',
  l:'<path d="M15 6l-6 6 6 6"/>',r:'<path d="M9 6l6 6-6 6"/>',
@@ -1415,6 +1436,7 @@ function render(){
   document.querySelector('[data-act=mprev]').innerHTML=ic('l');document.querySelector('[data-act=mnext]').innerHTML=ic('r');
   document.getElementById('addBtn').innerHTML=ic('plus')+'<span class="lbl">Adicionar</span>';document.getElementById('addBtn').setAttribute('aria-label','Adicionar lançamento');
   document.getElementById('todayBtn').hidden=UI.cur===NOWKEY;applyTheme();
+  document.getElementById('aiBtn').innerHTML=ic('spark');
   var sb=document.getElementById('setBtn');sb.innerHTML=ic('gear');if(UI.view==='ajustes')sb.setAttribute('aria-current','page');else sb.removeAttribute('aria-current');
   var v=document.getElementById('view');
   var scrollers=v.querySelectorAll('.faces');var sx=scrollers.length?scrollers[0].scrollLeft:0;
@@ -1483,10 +1505,117 @@ function applyPlan(it,val){it.rec=false;it.rest=0;if(val==='rec')it.rec=true;els
 function findItem(id){var m=getMonth(UI.cur);for(var i=0;i<m.items.length;i++)if(m.items[i].id===id)return m.items[i];return null}
 
 /* ---------- eventos ---------- */
+/* ===== Assistente (IA) ===== */
+var AI={open:false,msgs:[],hist:[],busy:false};
+function nrm(x){return String(x==null?'':x).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim()}
+function aiSnapshot(){
+  var ps=PS(),base=getMonth(NOWKEY).items,cur=getMonth(UI.cur).items;
+  var pess=ps.map(function(k){return pname(k)});
+  var grp=groups().map(function(g){var o={id:g.id,nome:g.id==='fixos'?'Fixos':g.id==='outros'?'Gastos':g.name,tipo:g.kind};
+    if(g.card){o.vencimento_dia=g.card.venc||null;o.limite=g.card.lim>0?+g.card.lim:null;
+      var proj=[];for(var d=0;d<12;d++){var dv=0;base.forEach(function(i){if(i.g!==g.id||i.rec)return;var f=(i.rest||0)-d-1;if(f>0)dv+=itTot(i)*f});
+        proj.push({apos_pagar_fatura_de:monthAdd(NOWKEY,d),divida_parcelada_restante:r2(dv),limite_disponivel:o.limite?r2(o.limite-dv):null})}
+      o.projecao_limite=proj}
+    var fat=[];for(var d2=0;d2<12;d2++){var t=0;base.forEach(function(i){if(i.g!==g.id)return;if(i.rec||(i.rest||0)>d2)t+=itTot(i)});fat.push({mes:monthAdd(NOWKEY,d2),total:r2(t)})}
+    o.fatura_por_mes=fat;return o});
+  var its=cur.map(function(i){var v={},pg={};ps.forEach(function(k){if(i[k]>0){v[pname(k)]=i[k];pg[pname(k)]=!!i[pf(k)]}});
+    var t=totP(i),tp=i.rec?'fixo':(t>=2?'parcelado':'unico');var o={id:i.id,descricao:i.n,grupo:i.g,valores:v,pago:pg,tipo:tp};
+    if(tp==='parcelado'){o.parcela_atual=curP(i);o.parcelas_total=t}return o});
+  return {hoje:new Date().toISOString().slice(0,10),mes_aberto:UI.cur,pessoas:pess,grupos:grp,lancamentos_do_mes_aberto:its}
+}
+function aiGroup(x){var q=nrm(x);if(!q)return null;var gs=groups();
+  for(var i=0;i<gs.length;i++)if(nrm(gs[i].id)===q)return gs[i];
+  for(i=0;i<gs.length;i++)if(nrm(gs[i].name)===q)return gs[i];
+  if(/^(fixo|fixos)/.test(q))return gs[0];if(/^(outro|outros|gasto|gastos|debito|pix|dinheiro)/.test(q))return gs[gs.length-1];
+  for(i=0;i<gs.length;i++){var n=nrm(gs[i].name);if(n&&(n.indexOf(q)>-1||q.indexOf(n)>-1))return gs[i]}return null}
+function aiPerson(x){var q=nrm(x),ps=PS();for(var i=0;i<ps.length;i++)if(nrm(pname(ps[i]))===q)return ps[i];
+  for(i=0;i<ps.length;i++){var n=nrm(pname(ps[i]));if(n&&(n.indexOf(q)>-1||q.indexOf(n)>-1))return ps[i]}return null}
+function aiTool(name,inp){
+  inp=inp||{};
+  if(name==='adicionar_lancamento'){
+    var g=aiGroup(inp.grupo);if(!g)return {err:'Grupo "'+inp.grupo+'" não existe. Opções: '+groups().map(function(x){return x.name}).join(', ')+'. Pergunte ao usuário.'};
+    var it={id:uid(),sid:uid(),g:g.id,n:String(inp.descricao||'Lançamento').slice(0,60),rec:false,rest:0},tot=0,ps=PS();
+    ps.forEach(function(k){it[k]=0;it[pf(k)]=false});
+    var vals=inp.valores||{};if(Array.isArray(vals)){var vo={};vals.forEach(function(x){if(x&&x.pessoa)vo[x.pessoa]=x.valor});vals=vo}
+    Object.keys(vals).forEach(function(nm){var k=aiPerson(nm);if(k){var v=Math.abs(+vals[nm])||0;it[k]=r2(v);tot+=v}});
+    if(!(tot>0))return {err:'Nenhum valor válido. Pergunte quanto e quem paga ('+ps.map(pname).join(', ')+').'};
+    var tipo=inp.tipo||'unico';
+    if(tipo==='fixo')it.rec=true;
+    else if(tipo==='parcelado'){var T=Math.round(+inp.parcelas_total),C=Math.round(+inp.parcela_atual||1);
+      if(!(T>=2&&T<=99))return {err:'Informe o total de parcelas (2 a 99). Pergunte ao usuário.'};
+      C=Math.max(1,Math.min(T,C));it.tp=T;it.rest=T-C+1}
+    else if(tipo!=='unico')return {err:'tipo deve ser unico, fixo ou parcelado.'};
+    var d=Math.round(+inp.dia_vencimento);if(d>=1&&d<=31)it.dia=d;
+    var mk=/^\d{4}-\d{2}$/.test(inp.mes||'')?inp.mes:UI.cur;
+    getMonth(mk).items.push(it);propagate(mk,it);change();
+    var undo=function(){var m=getMonth(mk);m.items=m.items.filter(function(x){return x.id!==it.id});removeForward(mk,it.sid);change()};
+    var lbl=it.n+' — '+money(itTot(it))+' em '+g.name+(it.rec?' (todo mês)':it.tp?' ('+C+'/'+it.tp+')':'')+' · '+monthName(mk);
+    return {ok:'Adicionado: '+lbl,card:lbl,undo:undo}}
+  if(name==='marcar_pago'){
+    var q=nrm(inp.descricao),m2=getMonth(UI.cur),f=m2.items.filter(function(i){return nrm(i.n).indexOf(q)>-1||q.indexOf(nrm(i.n))>-1});
+    if(!f.length)return {err:'Não achei lançamento "'+inp.descricao+'" no mês aberto.'};
+    if(f.length>1)return {err:'Vários lançamentos parecidos: '+f.map(function(i){return i.n}).join(', ')+'. Pergunte qual.'};
+    var i0=f[0],pk=inp.pessoa?aiPerson(inp.pessoa):null;if(inp.pessoa&&!pk)return {err:'Pessoa não encontrada.'};
+    var prev={};PS().forEach(function(k){prev[k]=i0[pf(k)]});
+    PS().forEach(function(k){if(i0[k]>0&&(!pk||pk===k))i0[pf(k)]=true});change();
+    var lb='Marcado como pago: '+i0.n+(pk?' ('+pname(pk)+')':'');
+    return {ok:lb,card:lb,undo:function(){PS().forEach(function(k){i0[pf(k)]=prev[k]});change()}}}
+  return {err:'ferramenta desconhecida'}
+}
+function aiRender(){
+  var sh=document.getElementById('aiSheet');if(!sh)return;
+  var box=sh.querySelector('.aimsgs'),h='';
+  if(!AI.msgs.length){h='<div class="aiempty">Converse comigo sobre as suas contas. Eu consulto o que está lançado no app e posso adicionar lançamentos pra você.</div><div class="aichips">'+
+    ['Quando libera o limite do meu cartão?','Quanto vou pagar mês que vem no total?','Adiciona um pix de R$ 50 hoje'].map(function(t){return '<button type="button" data-act="aichip" data-t="'+esc(t)+'">'+esc(t)+'</button>'}).join('')+'</div>'}
+  AI.msgs.forEach(function(m,ix){
+    if(m.r==='t')h+='<div class="aim t'+(m.done?' undone':'')+'"><span>✓ '+esc(m.t)+'</span>'+(m.undo&&!m.done?'<button type="button" data-act="aiundo" data-i="'+ix+'">Desfazer</button>':'')+'</div>';
+    else h+='<div class="aim '+m.r+'">'+esc(m.t)+'</div>'});
+  if(AI.busy)h+='<div class="aim a dots" aria-label="Pensando"><i></i><i></i><i></i></div>';
+  box.innerHTML=h;box.scrollTop=box.scrollHeight;
+  var b=sh.querySelector('.aiform button');if(b)b.disabled=AI.busy
+}
+function aiOpen(){
+  var sh=document.getElementById('aiSheet');
+  if(!sh){sh=document.createElement('div');sh.id='aiSheet';sh.className='aish';sh.setAttribute('role','dialog');sh.setAttribute('aria-modal','true');sh.setAttribute('aria-label','Assistente');
+    sh.innerHTML='<div class="aih"><button class="iconbtn" data-act="aiclose" aria-label="Fechar">'+ic('l')+'</button><b>Assistente<small>Pergunte ou peça para lançar</small></b></div><div class="aimsgs" aria-live="polite"></div><form class="aiform" id="aiForm" autocomplete="off"><input id="aiIn" maxlength="500" placeholder="Escreva aqui…" aria-label="Mensagem"><button type="submit" aria-label="Enviar">'+ic('r')+'</button></form>';
+    document.body.appendChild(sh)}
+  sh.hidden=false;AI.open=true;aiRender()
+}
+function aiClose(){var sh=document.getElementById('aiSheet');if(sh)sh.hidden=true;AI.open=false}
+function aiAsk(text){
+  text=String(text||'').trim().slice(0,500);if(!text||AI.busy)return;
+  var h0=AI.hist.length;AI.msgs.push({r:'u',t:text});AI.hist.push({role:'user',content:text});AI.busy=true;aiRender();
+  var turns=0;
+  function step(){
+    if(++turns>6){AI.busy=false;aiRender();return}
+    var tok=SESSION&&SESSION.access_token;
+    fetch(CFG.SUPABASE_URL+'/functions/v1/assistente',{method:'POST',headers:{'Content-Type':'application/json','apikey':CFG.SUPABASE_ANON_KEY,'Authorization':'Bearer '+(tok||CFG.SUPABASE_ANON_KEY)},
+      body:JSON.stringify({messages:AI.hist.slice(-24),snapshot:aiSnapshot()})})
+    .then(function(r){if(!r.ok)throw new Error('http'+r.status);return r.json()})
+    .then(function(d){
+      var c=d&&d.content;if(!Array.isArray(c))throw new Error('resp');
+      AI.hist.push({role:'assistant',content:c});var res=[];
+      c.forEach(function(b){
+        if(b.type==='text'&&b.text)AI.msgs.push({r:'a',t:b.text});
+        else if(b.type==='tool_use'){var o=aiTool(b.name,b.input);
+          if(o.ok)AI.msgs.push({r:'t',t:o.card,undo:o.undo});
+          res.push({type:'tool_result',tool_use_id:b.id,content:o.err?('ERRO: '+o.err):o.ok,is_error:!!o.err})}});
+      if(res.length){AI.hist.push({role:'user',content:res});aiRender();step()}
+      else{AI.busy=false;aiRender()}})
+    .catch(function(e){AI.busy=false;AI.hist.length=h0;
+      var em=String(e&&e.message);AI.msgs.push({r:'a',t:/http404/.test(em)?'O assistente ainda não está ativado neste app. Falta publicar a função no Supabase (veja o passo a passo).':/http429/.test(em)?'O assistente atingiu o limite gratuito por agora. Tente de novo em alguns minutos.':'Não consegui falar com o assistente agora. Tente de novo em instantes.'});aiRender()})
+  }
+  step()
+}
+document.addEventListener('submit',function(e){if(e.target.id!=='aiForm')return;e.preventDefault();var i=document.getElementById('aiIn');var v=i.value;i.value='';aiAsk(v)});
 document.addEventListener('click',function(e){
   var el=e.target.closest('[data-act]');
   if(!el){if(e.target.id==='modal')closeModal();return}
   var a=el.dataset.act,m;
+  if(a==='ai'){aiOpen();return}
+  if(a==='aiclose'){aiClose();return}
+  if(a==='aichip'){aiAsk(el.dataset.t);return}
+  if(a==='aiundo'){var am=AI.msgs[+el.dataset.i];if(am&&am.undo&&!am.done){am.undo();am.done=true;AI.hist.push({role:'user',content:'[o usuário desfez esta ação: '+am.t+']'});aiRender()}return}
   if(a==='tog'){var kk=el.dataset.k,sec=el.closest('[data-col]');COL[kk]=!isCol(kk);
     if(sec)sec.classList.toggle('closed',COL[kk]);el.setAttribute('aria-expanded',String(!COL[kk]));return}
   if(a==='pcol'){S.pc=S.pc||{};if(el.dataset.c)S.pc[el.dataset.p]=el.dataset.c;else delete S.pc[el.dataset.p];change();return}
