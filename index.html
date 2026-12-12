@@ -1591,7 +1591,7 @@ function aiAsk(text){
     var tok=SESSION&&SESSION.access_token;
     fetch(CFG.SUPABASE_URL+'/functions/v1/assistente',{method:'POST',headers:{'Content-Type':'application/json','apikey':CFG.SUPABASE_ANON_KEY,'Authorization':'Bearer '+(tok||CFG.SUPABASE_ANON_KEY)},
       body:JSON.stringify({messages:AI.hist.slice(-24),snapshot:aiSnapshot()})})
-    .then(function(r){if(!r.ok)throw new Error('http'+r.status);return r.json()})
+    .then(function(r){if(!r.ok)return r.text().then(function(t){throw new Error('http'+r.status+' '+t.slice(0,200))});return r.json()})
     .then(function(d){
       var c=d&&d.content;if(!Array.isArray(c))throw new Error('resp');
       AI.hist.push({role:'assistant',content:c});var res=[];
@@ -1603,7 +1603,7 @@ function aiAsk(text){
       if(res.length){AI.hist.push({role:'user',content:res});aiRender();step()}
       else{AI.busy=false;aiRender()}})
     .catch(function(e){AI.busy=false;AI.hist.length=h0;
-      var em=String(e&&e.message);AI.msgs.push({r:'a',t:/http404/.test(em)?'O assistente ainda não está ativado neste app. Falta publicar a função no Supabase (veja o passo a passo).':/http429/.test(em)?'O assistente atingiu o limite gratuito por agora. Tente de novo em alguns minutos.':'Não consegui falar com o assistente agora. Tente de novo em instantes.'});aiRender()})
+      var em=String(e&&e.message);AI.msgs.push({r:'a',t:/http404/.test(em)?'O assistente ainda não está ativado neste app. Falta publicar a função no Supabase (veja o passo a passo).':/http429/.test(em)?'O assistente atingiu o limite gratuito por agora. Tente de novo em alguns minutos.':'Não consegui falar com o assistente agora. Tente de novo em instantes.\n\n(detalhe: '+em.slice(0,160)+')'});aiRender()})
   }
   step()
 }
