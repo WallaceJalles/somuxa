@@ -1135,8 +1135,8 @@ function boot(){
 }
 
 /* ---------- peças de tela ---------- */
-function cardUse(c){
-  var lim=c.lim>0?+c.lim:0,m=getMonth(NOWKEY),cur=0,fut=0;
+function cardUse(c,key){
+  var lim=c.lim>0?+c.lim:0,m=getMonth(key||UI.cur||NOWKEY),cur=0,fut=0;
   m.items.forEach(function(i){if(i.g!==c.id)return;
     PS().forEach(function(k){if(!i[pf(k)])cur+=(i[k]||0)});
     if(!i.rec&&(i.rest||0)>1)fut+=itTot(i)*(i.rest-1)});
@@ -1374,7 +1374,7 @@ function vGeral(){
 }
 
 function limTotCard(){
-  var us=S.cards.map(function(cd){return {c:cd,u:cardUse(cd)}}).filter(function(x){return x.u.lim>0});
+  var us=S.cards.map(function(cd){return {c:cd,u:cardUse(cd,UI.cur)}}).filter(function(x){return x.u.lim>0});
   var semLim=S.cards.length-us.length;
   if(!us.length)return '<section class="card hero2 lhero"><h2 class="lbl2" style="margin:0 0 6px;font-weight:500;font-size:12.5px;color:var(--muted)">Limite total dos cartões</h2><div class="hint">Informe o limite de cada cartão (em “Limite do cartão”, ao abrir um cartão) e veja aqui quanto ainda dá para usar, somando todos.</div></section>';
   var L=0,U=0;us.forEach(function(x){L+=x.u.lim;U+=x.u.used});L=r2(L);U=r2(U);
@@ -1382,7 +1382,7 @@ function limTotCard(){
   var stack='';us.forEach(function(x){if(x.u.used>0)stack+='<i style="width:'+Math.min(100,x.u.used/L*100)+'%;background:'+esc(x.c.color)+'" title="'+esc(x.c.name)+'"></i>'});
   var legend='<div><span class="k" style="--c:var(--muted)">Limite total</span><b class="num">'+money(L).replace(/,00$/,'')+'</b></div><div><span class="k" style="--c:var(--good)">Em uso</span><b class="num">'+money(U).replace(/,00$/,'')+'</b></div>';
   var badge=over?'<span class="pill bad">Acima do limite</span>':'<span class="pill'+(pct>=80?' warn':' good')+'">'+pct+'% do limite em uso</span>';
-  return '<section class="card hero2 lhero"><div class="h2top"><div><h2 class="lbl2" style="margin:0;font-weight:500">'+(over?'Acima do limite em':'Limite disponível')+'</h2><div class="bigline">'+big(over?-Math.abs(avail):avail)+'</div>'+badge+'</div>'+
+  return '<section class="card hero2 lhero"><div class="h2top"><div><h2 class="lbl2" style="margin:0;font-weight:500">'+(over?'Acima do limite em':'Limite disponível')+(UI.cur===NOWKEY?'':' em '+MESES[+UI.cur.split('-')[1]-1].toLowerCase())+'</h2><div class="bigline">'+big(over?-Math.abs(avail):avail)+'</div>'+badge+'</div>'+
     '<div class="rgp" style="--pp:'+pct+'%" role="img" aria-label="'+pct+'% do limite total em uso"><i><b>'+pct+'%</b><small>em uso</small></i></div></div>'+
     '<div class="stackwrap"><div class="stack" role="img" aria-label="Uso do limite de cada cartão">'+stack+'</div></div><div class="legend">'+legend+'</div>'+
     (semLim?'<div class="sub" style="margin-top:12px">'+semLim+(semLim>1?' cartões sem limite informado ficam de fora.':' cartão sem limite informado fica de fora.')+'</div>':'')+'</section>'
@@ -1405,9 +1405,9 @@ function vCartoes(){
   '<div class="stackcol"><section class="card"><h2 class="ttl">Total da fatura</h2><div class="bigline" style="margin:6px 0 14px">'+big(tot,'md')+'</div>'+
     '<div class="frow" style="margin-bottom:14px"><label class="field">Dia de vencimento<input type="number" min="1" max="31" inputmode="numeric" value="'+(c.venc||'')+'" data-f="cvenc" data-id="'+esc(c.id)+'"></label></div>'+
     '<div class="chips" style="justify-content:flex-start">'+ps.map(function(k){return '<button class="chipb '+k+(pp[k]?' paid':'')+'" data-act="paycard" data-id="'+esc(c.id)+'" data-p="'+k+'"'+(tp[k]>0?'':' disabled')+' aria-pressed="'+pp[k]+'"><span class="ck">'+ic('check')+'</span>'+esc(pname(k))+' '+money(tp[k])+'</button>'}).join('')+'</div></section>'+
-    (function(){var u=cardUse(c),mn=MESES[+NOWKEY.split('-')[1]-1].toLowerCase();
+    (function(){var u=cardUse(c,UI.cur),mn=MESES[+UI.cur.split('-')[1]-1].toLowerCase();
       return '<section class="card"><h2 class="ttl">Limite do cartão</h2>'+(u.lim>0?
-        '<div class="bigline" style="margin:6px 0 0">'+big(Math.abs(u.avail),'md')+'</div><div class="sub">'+(u.avail<0?'acima do limite':'disponível agora')+'</div>'+
+        '<div class="bigline" style="margin:6px 0 0">'+big(Math.abs(u.avail),'md')+'</div><div class="sub">'+(u.avail<0?'acima do limite':(UI.cur===NOWKEY?'disponível agora':'disponível em '+mn))+'</div>'+
         '<div class="limbox'+u.cls+'" role="img" aria-label="'+u.pct.toFixed(0)+'% do limite em uso"><i style="width:'+u.pct.toFixed(0)+'%"></i></div>'+
         '<div class="limrows"><div><span>Limite</span><b>'+money(u.lim)+'</b></div><div><span>Fatura de '+mn+' em aberto</span><b>'+money(u.cur)+'</b></div><div><span>Parcelas que ainda vão cair</span><b>'+money(u.fut)+'</b></div></div>'+
         '<div class="sub" style="margin:10px 0 12px">Estimativa com o que você lançou no app. Pagou a fatura? Marque como paga e o limite volta.</div>'
