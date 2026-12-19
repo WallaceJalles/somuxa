@@ -305,6 +305,42 @@ tr:last-child td{border-bottom:0}
 .proj2::-webkit-scrollbar{display:none}
 .proj2 .pc{flex:0 0 calc((100% - 40px)/6);scroll-snap-align:start}
 .proj2.end{-webkit-mask-image:none;mask-image:none}
+
+/* primeiro acesso */
+#onb{position:fixed;inset:0;z-index:80;background:var(--bg);overflow:auto;-webkit-overflow-scrolling:touch}
+#onb[hidden]{display:none}
+.onbi{width:100%;max-width:460px;margin:0 auto;min-height:100%;padding:calc(22px + env(safe-area-inset-top)) 18px calc(22px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px}
+.onbi h1{font:800 27px/1.12 var(--f-head);letter-spacing:-.03em;margin:6px 0 0}
+.onbi p.ol{color:var(--muted);font-size:14.5px;line-height:1.4}
+.ostl{font-size:12.5px;color:var(--muted);font-weight:600}
+.ostp{display:flex;gap:6px}.ostp i{height:5px;flex:1;border-radius:3px;background:var(--line)}.ostp i.on{background:var(--accent)}
+.och{display:flex;gap:14px;align-items:center;background:var(--surface);border:1.5px solid var(--line);border-radius:18px;padding:16px;text-align:left;width:100%;color:var(--ink);cursor:pointer;font:inherit}
+.och[aria-pressed=true]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--surface))}
+.och .oi svg{width:24px;height:24px;stroke:var(--accent)}.ohint>span:first-child svg{width:18px;height:18px;stroke:var(--accent);flex:none;margin-top:1px}
+.och .oi{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:22px;background:color-mix(in srgb,var(--accent) 16%,var(--surface2));flex:none}
+.och b{font:700 16px var(--f-head);display:block}.och span.d{font-size:13px;color:var(--muted);display:block;margin-top:2px}
+.och .rd{margin-left:auto;width:22px;height:22px;border-radius:50%;border:2px solid var(--line);flex:none}.och[aria-pressed=true] .rd{border-color:var(--accent);background:radial-gradient(var(--accent) 45%,transparent 50%)}
+.opr{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:9px 12px}
+.opr .oav{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:14px;flex:none}
+.opr input{border:0;background:transparent;color:var(--ink);font:600 16px var(--f-body);width:100%;min-width:0;outline:0}
+.opr .ol2{color:var(--muted);font-size:13.5px;flex:none}
+.ohint{display:flex;gap:10px;font-size:13px;color:var(--muted);background:var(--surface2);border-radius:12px;padding:10px 12px;line-height:1.4}
+.ofl{margin-top:auto;display:flex;flex-direction:column;gap:10px;padding-top:8px}
+.osub{display:flex;gap:8px}.osub button{flex:1}
+.gd{grid-column:1/-1}
+.gd2{background:var(--surface);border-radius:22px;padding:18px;border:1px solid var(--line)}
+.gd2 .gdt{display:flex;gap:14px;align-items:center}
+.gd2 .rg2{width:64px;height:64px}.gd2 .rg2 i{width:50px;height:50px}.gd2 .rg2 b{font-size:14px}
+.gd2 .cur{background:color-mix(in srgb,var(--accent) 11%,var(--surface2));border:1.5px solid color-mix(in srgb,var(--accent) 55%,var(--line));border-radius:16px;padding:14px;margin-top:14px}
+.gd2 .cur b{font:800 17px var(--f-head);display:block}.gd2 .cur span{font-size:13.5px;color:var(--muted);display:block;margin:4px 0 12px;line-height:1.35}
+.gd2 .ls{display:flex;flex-direction:column;gap:2px;margin-top:10px}
+.gd2 .ls div{display:flex;gap:10px;align-items:center;font-size:14px;padding:7px 4px;color:var(--muted)}
+.gd2 .ls div i{width:20px;height:20px;border-radius:50%;border:2px solid var(--line);flex:none;display:grid;place-items:center;font-size:11px;font-style:normal;color:#fff}
+.gd2 .ls div.ok{color:var(--ink)}.gd2 .ls div.ok i{background:var(--good);border-color:var(--good)}
+.gd2 .ls div small{margin-left:auto;font-size:12px}
+.gd2 .ls div button{margin-left:auto}
+.copy{text-align:center;font-size:12px;color:var(--muted);padding:6px 0 2px;grid-column:1/-1}
+.awrap .copy{margin-top:14px}
 select.cell{appearance:auto;cursor:pointer;font-size:12.5px;color:var(--muted)}
 .dw{color:var(--w)}.dt{color:var(--t)}.da{color:var(--a)}.db{color:var(--b)}
 input[type=checkbox]{width:17px;height:17px;accent-color:var(--accent)}
@@ -512,7 +548,9 @@ section.card.lgrp{padding:0;overflow:hidden;border:1px solid var(--line)}
 .ibox>.ic{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:19px;height:19px;color:var(--muted);pointer-events:none}
 .ibox input{padding-left:42px;padding-top:12px;padding-bottom:12px;font-size:15px}
 .ibox.pwbox input{padding-right:46px}
-.field input.codein{text-align:center;letter-spacing:.35em;font:700 24px var(--f-head);padding-left:11px}
+.field input.codein{text-align:center;letter-spacing:.35em;font:700 24px var(--f-head);padding-left:11px}.field input.codein::placeholder{letter-spacing:0;font:500 16px var(--f-body)}
+.astep{display:flex;flex-direction:column;gap:7px;margin-bottom:2px}.astep .ostp{margin:0}.astep .ostl{font-size:12.5px}
+.aopt{display:flex;gap:12px;align-items:flex-start}.aopt>div b,.aopt>div span{display:block}.aopt>div span{margin-top:3px}.aopt .oi{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--accent) 16%,var(--surface2));flex:none}.aopt .oi svg{width:22px;height:22px;stroke:var(--accent)}
 .thm-row .seg{margin-bottom:0}
 .welcome ol{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:8px}
 .welcome li{display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--surface2);border-radius:12px;padding:10px 12px;flex-wrap:wrap}
@@ -654,7 +692,11 @@ var ICONS={
  shield:'<path d="M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/>',
  moon:'<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',
- target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>'
+ target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+ user:'<circle cx="12" cy="8" r="4"/><path d="M4.5 21c0-4.2 3.4-6.8 7.5-6.8s7.5 2.6 7.5 6.8"/>',
+ users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17.5" cy="9" r="2.8"/><path d="M17 14.2c2.9.2 4.8 2.2 4.8 5.3"/>',
+ group:'<circle cx="12" cy="8" r="3.2"/><path d="M6 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><circle cx="4.6" cy="10" r="2.2"/><circle cx="19.4" cy="10" r="2.2"/><path d="M1.5 19c0-2.4 1.5-4 3.6-4.3M22.5 19c0-2.4-1.5-4-3.6-4.3"/>',
+ bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/>'
 };
 function ic(n){return '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">'+ICONS[n]+'</svg>'}
 
@@ -888,6 +930,52 @@ function tr(err){
 function errDetail(err){return err?[err.code,err.message||String(err)].filter(Boolean).join(': ').slice(0,300):''}
 function fmtCode(c){return String(c||'').replace(/(.{5})(.{5})/,'$1-$2')}
 
+
+/* ---------- primeiro acesso (assistente) ---------- */
+var ONB=null;
+function appEmpty(){
+  if(S.st||(S.cards&&S.cards.length))return false;
+  var e=true;Object.keys(S.months||{}).forEach(function(k){var m=S.months[k],inc=m.inc||{};for(var q in inc)if(inc[q]>0)e=false;if((m.items||[]).length)e=false});
+  return e
+}
+function maybeOnb(){
+  if(UI.onbShown||document.getElementById('app').hidden||!appEmpty())return;
+  UI.onbShown=true;ONB={step:1,n:2,names:{},inc:{}};renderOnb()
+}
+function onbRead(){
+  if(!ONB||ONB.step!==2)return;
+  PK.forEach(function(k){var a=document.getElementById('on_n'+k),b=document.getElementById('on_i'+k);if(a)ONB.names[k]=a.value;if(b)ONB.inc[k]=b.value})
+}
+function renderOnb(){
+  var el=document.getElementById('onb');
+  if(!el){el=document.createElement('div');el.id='onb';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','Primeiro acesso');document.body.appendChild(el)}
+  var n=ONB.n,h='<div class="onbi"><div class="ostl">Passo '+ONB.step+' de 2</div><div class="ostp"><i class="on"></i><i'+(ONB.step===2?' class="on"':'')+'></i></div>';
+  var opt=function(v,ic2,t,d,on){return '<button type="button" class="och" data-act="onbsel" data-n="'+v+'" aria-pressed="'+on+'"><span class="oi">'+ic2+'</span><span><b>'+t+'</b><span class="d">'+d+'</span></span><i class="rd"></i></button>'};
+  if(ONB.step===1){
+    h+='<h1>Como você vai usar o Somuxa?</h1><p class="ol">Escolha uma opção. Dá para mudar depois nos Ajustes.</p>'+
+      opt(1,ic('user'),'Sozinho','Só eu organizo as minhas contas',n===1)+
+      opt(2,ic('users'),'Em dupla','Divido as contas com alguém: casal, amigo…',n===2)+
+      opt(3,ic('group'),'Em grupo','Até 4 pessoas: família, república…',n>=3)+
+      (n>=3?'<div class="osub"><button type="button" class="och" style="justify-content:center;padding:12px" data-act="onbsel" data-n="3" aria-pressed="'+(n===3)+'"><b>3 pessoas</b></button><button type="button" class="och" style="justify-content:center;padding:12px" data-act="onbsel" data-n="4" aria-pressed="'+(n===4)+'"><b>4 pessoas</b></button></div>':'')+
+      '<div class="ofl"><div class="ohint"><span>'+ic('bulb')+'</span><span>'+(n===1?'Você pode convidar mais gente quando quiser.':'Cada pessoa cria a sua própria conta. Depois você convida as outras com um código simples, em Ajustes.')+'</span></div><button class="btn full" data-act="onbnext">Continuar</button><button class="btn ghost full" style="background:transparent;border:0;color:var(--muted)" data-act="onbskip">Fazer depois</button></div>'
+  }else{
+    h+='<h1>'+(n===1?'Qual é o seu nome?':'Quem divide as contas?')+'</h1><p class="ol">Coloque '+(n===1?'o seu nome e quanto você recebe':'os nomes e quanto cada um recebe')+' por mês. A renda é só para calcular quanto sobra.</p>'+
+      PK.slice(0,n).map(function(k,i){var nm=ONB.names[k]!=null?ONB.names[k]:'';return '<div class="opr"><span class="oav" data-k="'+k+'" style="background:var(--'+k+')">'+esc((nm||PDEF[k]).charAt(0).toUpperCase())+'</span><input id="on_n'+k+'" value="'+esc(nm)+'" placeholder="'+(n===1?'Seu nome':'Nome da pessoa '+(i+1))+'" maxlength="20" autocomplete="off"></div>'}).join('')+
+      '<div style="height:2px"></div>'+
+      PK.slice(0,n).map(function(k,i){var iv=ONB.inc[k]!=null?ONB.inc[k]:'';return '<div class="opr"><span class="oav" data-k="'+k+'" style="background:var(--'+k+')">'+esc(((ONB.names[k]||PDEF[k])).charAt(0).toUpperCase())+'</span><span class="ol2">Renda</span><input id="on_i'+k+'" inputmode="decimal" placeholder="R$ 0,00" value="'+esc(iv)+'" style="text-align:right"></div>'}).join('')+
+      '<div class="ofl"><div class="ohint"><span>'+ic('lock')+'</span><span>O Somuxa não pede número de cartão, CPF nem senha de banco. Você informa só o que quiser, e só '+(n===1?'você vê':'quem está no seu grupo vê')+'.</span></div><button class="btn full" data-act="onbdone">Continuar</button><button class="btn ghost full" style="background:transparent;border:0;color:var(--muted)" data-act="onbback">Voltar</button></div>'
+  }
+  el.innerHTML=h+'</div>';el.hidden=false;el.scrollTop=0
+}
+document.addEventListener('input',function(e){var t=e.target;if(t&&t.id&&t.id.indexOf('on_n')===0){var k=t.id.slice(4),ch=(t.value.trim()||PDEF[k]).charAt(0).toUpperCase();[].forEach.call(document.querySelectorAll('#onb .oav[data-k="'+k+'"]'),function(a){a.textContent=ch})}});
+function closeOnb(){var el=document.getElementById('onb');if(el)el.hidden=true}
+function onbFinish(){
+  onbRead();var n=ONB.n;S.np=n;S.names=S.names||{};
+  PK.slice(0,n).forEach(function(k){var v=(ONB.names[k]||'').trim();if(v)S.names[k]=v});
+  PK.slice(0,n).forEach(function(k){var v=Math.max(0,parseNum(ONB.inc[k]||'0'));if(v>0)setInc(k,v)});
+  S.st=S.st||1;closeOnb();change()
+}
+
 /* ---------- telas de entrada ---------- */
 var THEME='auto';
 try{var __t=(localStorage.getItem('somuxa-theme')||localStorage.getItem('somai-theme'));if(__t==='light'||__t==='dark')THEME=__t}catch(e){}
@@ -913,13 +1001,16 @@ function welcomeSteps(){
   Object.keys(S.months||{}).forEach(function(k){var m=S.months[k],inc=m.inc||{};for(var q in inc)if(inc[q]>0)anyInc=true;(m.items||[]).forEach(function(i){if(i.g==='fixos')anyFix=true})});
   var hasCards=!!(S.cards&&S.cards.length);
   var named=!!S.st||(anyInc&&anyFix&&hasCards);
-  return [
-    {t:'Quanto entra por mês?',d:'Informe a renda para ver quanto sobra depois das contas.',a:'welinc',l:'Informar renda',el:'Editar',ok:anyInc},
-    {t:'Quem divide as contas?',d:'Escolha Solo, Duo ou Grupo (até 4 pessoas) e os nomes.',a:'welmode',l:'Escolher',el:'Editar',ok:named},
-    {t:'Seus cartões',d:'Para adicionar cartões, vá na aba Cartões.',a:'nav',v:'cartoes',l:'Ir para Cartões',el:'Ver cartões',ok:hasCards},
-    {t:'Contas fixas',d:'Aluguel, internet, luz… Para adicionar, vá na aba Contas. O valor se repete todo mês até você alterar.',a:'nav',v:'lancamentos',l:'Ir para Contas',el:'Ver contas',ok:anyFix}
-  ]
+  var steps=[
+    {t:'Quem divide as contas?',d:'Escolha Solo, Duo ou Grupo (até 4 pessoas) e coloque os nomes.',a:'welmode',l:'Escolher',el:'Editar',ok:named,s:'Quem divide as contas'},
+    {t:'Quanto entra por mês?',d:'Informe a renda para ver quanto sobra depois das contas.',a:'welinc',l:'Informar renda',el:'Editar',ok:anyInc,s:'Renda informada'},
+    {t:'Adicione a sua primeira conta',d:'Pode ser o aluguel, a internet ou a luz. O valor se repete todo mês até você alterar.',a:'nav',v:'lancamentos',l:'Ir para Contas',el:'Ver contas',ok:anyFix,s:'Primeira conta fixa'},
+    {t:'Cadastre um cartão',d:'Só o nome e o dia da fatura. Nunca pedimos o número do cartão.',a:'nav',v:'cartoes',l:'Ir para Cartões',el:'Ver cartões',ok:hasCards,s:'Cadastrar um cartão',opt:true}
+  ];
+  if(NP()===1&&S.st)steps.shift();
+  return steps
 }
+
 function isFresh(){
   if(S.st===2)return false;
   var s=welcomeSteps();
@@ -927,11 +1018,16 @@ function isFresh(){
   return true
 }
 function welcomeCard(){
-  var s=welcomeSteps(),done=s.filter(function(x){return x.ok}).length,all=done===s.length;
-  var inv=(NP()>1&&remote)?'<div class="hint" style="margin-top:10px">Para convidar quem divide com você, o código do grupo está em <b>Ajustes</b>.</div>':'';
-  return '<section class="card c12 welcome"><h2 class="ttl">'+(all?'Tudo pronto!':'Bem-vindo ao Somuxa!')+'</h2><div class="sub">'+(all?'Confira o que você marcou. Se algo estiver errado, toque em editar.':'Quatro passos para começar ('+done+' de '+s.length+'). Faça no seu ritmo.')+'</div><ol>'+
-   s.map(function(x,i){return '<li><span><b>'+(x.ok?'✓ ':(i+1)+'. ')+x.t+'</b><small>'+x.d+'</small></span><button class="btn ghost sm" data-act="'+x.a+'"'+(x.v?' data-v="'+x.v+'"':'')+'>'+(x.ok?x.el:x.l)+'</button></li>'}).join('')+
-   '</ol>'+inv+'<div class="acts" style="justify-content:flex-end;margin-top:12px"><button class="btn'+(all?'':' ghost')+' sm" data-act="weldone">'+(all?'Concluir':'Dispensar guia')+'</button></div></section>'
+  var st=welcomeSteps(),req=st.filter(function(x){return !x.opt}),done=st.filter(function(x){return x.ok}).length,all=st.every(function(x){return x.ok}),reqDone=req.every(function(x){return x.ok});
+  var cur=null,curI=0;st.forEach(function(x,i){if(!cur&&!x.ok){cur=x;curI=i}});
+  var pp=Math.round(done/st.length*100),left=st.length-done;
+  var inv=(NP()>1&&remote)?'<div class="ohint" style="margin-top:12px"><span>'+ic('users')+'</span><span>Para convidar quem divide com você, o código do grupo está em <b>Ajustes</b>.</span></div>':'';
+  var lst=st.map(function(x){return '<div class="'+(x.ok?'ok':'')+'"><i>'+(x.ok?'✓':'')+'</i>'+x.s+(x.opt&&!x.ok?'<small>(opcional)</small>':'')+(x.ok?'<button class="btn ghost sm" data-act="'+x.a+'"'+(x.v?' data-v="'+x.v+'"':'')+'>'+x.el+'</button>':'')+'</div>'}).join('');
+  return '<section class="card c12 welcome gd2"><div class="gdt"><div class="rgp rg2" style="--pp:'+pp+'%" role="img" aria-label="'+done+' de '+st.length+' passos"><i><b>'+done+'/'+st.length+'</b></i></div><div><h2 class="ttl" style="margin:0">'+(all?'Tudo pronto!':'Primeiros passos')+'</h2><div class="sub">'+(all?'Confira o que você marcou. Se algo estiver errado, toque em editar.':'Faltam '+left+(left>1?' passos rápidos':' passo rápido')+' para ver quanto sobra no mês.')+'</div></div></div>'+
+   (cur?'<div class="cur"><b>'+(curI+1)+'. '+cur.t+'</b><span>'+cur.d+'</span><button class="btn full" data-act="'+cur.a+'"'+(cur.v?' data-v="'+cur.v+'"':'')+'>'+cur.l+'</button></div>':'')+
+   '<div class="ls">'+lst+'</div>'+inv+
+   '<div class="ohint" style="margin-top:12px"><span>'+ic('lock')+'</span><span>O Somuxa não pede número de cartão, CPF nem senha de banco. Você informa só o que quiser, e só '+(NP()===1?'você vê':'quem está no seu grupo vê')+'.</span></div>'+
+   '<div class="acts" style="justify-content:flex-end;margin-top:10px"><button class="btn'+((all||reqDone)?'':' ghost')+' sm" data-act="weldone">'+((all||reqDone)?'Concluir':'Pular guia')+'</button></div></section>'
 }
 
 /* balões do guia inicial */
@@ -972,7 +1068,7 @@ function openCard(){
     '<label class="field">Nome do cartão<input id="cdN" placeholder="Ex.: Nubank, Inter…" required></label>'+
     '<label class="field">Dia de vencimento da fatura<input id="cdV" type="number" min="1" max="31" inputmode="numeric" placeholder="Ex.: 10"></label>'+
     '<label class="field">Limite do cartão (opcional)<input id="cdL" inputmode="decimal" placeholder="Ex.: 5000"></label>'+
-    '<div class="sub" style="margin:-4px 0 12px">Com o limite, o app mostra quanto ainda está disponível.</div>'+
+    '<div class="sub" style="margin:-4px 0 12px">Com o limite, o app mostra quanto ainda está disponível. Não pedimos o número do cartão.</div>'+
     '<div class="acts"><button type="button" class="btn ghost" data-act="close">Cancelar</button><button type="submit" class="btn">OK</button></div></form>';
   md.hidden=false;fitModal();
   if(!isMob())setTimeout(function(){var n=document.getElementById('cdN');if(n)n.focus()},30)
@@ -982,13 +1078,13 @@ function openCard(){
 function authView(mode,msg,kind){AUTH.mode=mode;AUTH.msg=msg||'';AUTH.kind=kind||'err';renderAuth()}
 function shell(title,sub,body){
   return '<button class="iconbtn athm" data-act="themeset" data-t="toggle" aria-label="'+(themeEff()==='dark'?'Usar modo claro':'Usar modo noturno')+'">'+ic(themeEff()==='dark'?'sun':'moon')+'</button>'+
-    '<div class="awrap"><div class="ahead"><div class="alogo">'+LOGO+'</div><b>Somuxa</b><span>vamos ser organizados?</span></div>'+
-    '<div class="acard"><div><h1>'+title+'</h1>'+(sub?'<p>'+sub+'</p>':'')+'</div>'+(AUTH.msg?'<div class="amsg '+AUTH.kind+'" role="alert">'+esc(AUTH.msg)+'</div>':'')+body+'</div></div>'
+    '<div class="awrap"><div class="ahead"><div class="alogo">'+LOGO+'</div><b>Somuxa</b><span>suas contas em ordem, do seu jeito</span></div>'+
+    '<div class="acard">'+(AUTH.step?'<div class="astep"><div class="ostl">Passo '+AUTH.step+' de 3</div><div class="ostp"><i class="on"></i><i'+(AUTH.step>1?' class="on"':'')+'></i><i'+(AUTH.step>2?' class="on"':'')+'></i></div></div>':'')+'<div><h1>'+title+'</h1>'+(sub?'<p>'+sub+'</p>':'')+'</div>'+(AUTH.msg?'<div class="amsg '+AUTH.kind+'" role="alert">'+esc(AUTH.msg)+'</div>':'')+body+'</div><div class="copy">© 2026 Somuxa. Todos os direitos reservados.</div></div>'
 }
 function eyeBtn(){return '<button type="button" class="pweye" data-act="showpw" aria-label="Mostrar senha" aria-pressed="false">'+ic('eye')+'</button>'}
-function fEmail(){return '<label class="field">E-mail<span class="ibox">'+ic('mail')+'<input id="aEmail" type="email" autocomplete="username" inputmode="email" placeholder="seu@email.com" required value="'+esc(AUTH.email)+'"></span></label>'}
+function fEmail(){return '<label class="field">E-mail<span class="ibox">'+ic('mail')+'<input id="aEmail" type="email" autocomplete="username" inputmode="email" placeholder="Seu@email.com" required value="'+esc(AUTH.email)+'"></span></label>'}
 function fPass(label,auto,ph){return '<label class="field">'+label+'<span class="ibox pwbox">'+ic('lock')+'<input id="aPass" type="password" autocomplete="'+auto+'" placeholder="'+(ph||'Sua senha')+'" '+(auto==='new-password'?'minlength="8" ':'')+'required>'+eyeBtn()+'</span></label>'}
-function fCode(){return '<label class="field">Código recebido por e-mail<span class="ibox">'+ic('shield')+'<input id="aCodeNum" class="codein" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" maxlength="8" placeholder="Digite o código" required></span></label>'}
+function fCode(){return '<label class="field">Código recebido por e-mail<span class="ibox">'+ic('shield')+'<input id="aCodeNum" class="codein" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" maxlength="8" placeholder="Código" required></span></label>'}
 function resendLink(kind){return '<button type="button" class="lnk" id="resendBtn" data-act="resend" data-k="'+kind+'">Reenviar código</button>'}
 var TICK=null;
 function resendTick(){
@@ -1000,16 +1096,16 @@ function resendTick(){
 }
 function renderAuth(){
   var a=document.getElementById('auth');document.getElementById('app').hidden=true;a.hidden=false;
-  var m=AUTH.mode,h='';
+  var m=AUTH.mode,h='';AUTH.step={signup:1,verify:2,setup:3,created:3}[m]||0;
   if(m==='loading')h=shell('Carregando…','Um instante.','');
   else if(m==='login')h=shell('Entrar','','<form id="authForm" data-m="login" class="aform">'+fEmail()+fPass('Senha','current-password')+'<button class="btn full" type="submit">Entrar</button></form><div class="alinks"><button class="lnk" data-act="amode" data-m="signup">Criar conta</button><button class="lnk" data-act="amode" data-m="forgot">Esqueci a senha</button></div>');
-  else if(m==='signup')h=shell('Criar conta','Cada pessoa tem a sua conta. Vamos enviar um código para o seu e-mail para confirmar que é você.','<form id="authForm" data-m="signup" class="aform">'+fEmail()+fPass('Senha (mínimo 8 caracteres)','new-password','Crie uma senha')+'<button class="btn full" type="submit">Criar conta</button></form><div class="alinks"><button class="lnk" data-act="amode" data-m="login">Já tenho conta</button></div>');
-  else if(m==='verify')h=shell('Confirme seu e-mail','Enviamos um código para <b>'+esc(AUTH.email)+'</b>. Digite aqui para ativar a sua conta.','<form id="authForm" data-m="verify" class="aform">'+fCode()+'<button class="btn full" type="submit">Confirmar e-mail</button></form><div class="alinks">'+resendLink('signup')+'<button class="lnk" data-act="amode" data-m="signup">Trocar e-mail</button></div>');
+  else if(m==='signup')h=shell('Criar conta','Cada pessoa tem a sua conta. Vamos enviar um código para o seu e-mail para confirmar que é você. Não pedimos cartão, CPF nem senha de banco.','<form id="authForm" data-m="signup" class="aform">'+fEmail()+fPass('Senha (mínimo 8 caracteres)','new-password','Crie uma senha')+'<button class="btn full" type="submit">Criar conta</button></form><div class="alinks"><button class="lnk" data-act="amode" data-m="login">Já tenho conta</button></div>');
+  else if(m==='verify')h=shell('Confirme seu e-mail','Enviamos um código para <b>'+esc(AUTH.email)+'</b>. Abra o seu e-mail, copie o código e digite aqui. Não achou? Olhe também a caixa de spam.','<form id="authForm" data-m="verify" class="aform">'+fCode()+'<button class="btn full" type="submit">Confirmar e-mail</button></form><div class="alinks">'+resendLink('signup')+'<button class="lnk" data-act="amode" data-m="signup">Trocar e-mail</button></div>');
   else if(m==='forgot')h=shell('Recuperar senha','Digite o e-mail da sua conta. Vamos enviar um código para você criar uma senha nova.','<form id="authForm" data-m="forgot" class="aform">'+fEmail()+'<button class="btn full" type="submit">Enviar código</button></form><div class="alinks"><button class="lnk" data-act="amode" data-m="login">Voltar</button></div>');
   else if(m==='resetcode')h=shell('Nova senha','Se existir uma conta com <b>'+esc(AUTH.email)+'</b>, enviamos um código. Digite o código e escolha a senha nova.','<form id="authForm" data-m="resetcode" class="aform">'+fCode()+fPass('Nova senha (mínimo 8 caracteres)','new-password','Crie uma senha nova')+'<button class="btn full" type="submit">Trocar senha</button></form><div class="alinks">'+resendLink('recovery')+'<button class="lnk" data-act="amode" data-m="login">Voltar</button></div>');
   else if(m==='recover')h=shell('Nova senha','Escolha uma senha nova para a sua conta.','<form id="authForm" data-m="recover" class="aform">'+fPass('Nova senha (mínimo 8 caracteres)','new-password','Crie uma senha nova')+'<button class="btn full" type="submit">Salvar senha</button></form>');
-  else if(m==='setup')h=shell('Seu grupo','Falta só escolher: criar um grupo novo ou entrar em um que já existe.','<div class="opt"><b>Sou o primeiro a entrar</b><span>Crio o grupo e gero um código para convidar quem eu quiser.</span><button class="btn" data-act="mkcasal">Criar meu grupo</button></div><form id="authForm" data-m="join" class="opt"><b>Já tenho um código</b><span>Digite o código que você recebeu.</span><input id="aCode" class="cell" style="border:1px solid var(--line);background:var(--surface)" placeholder="XXXXX-XXXXX" autocomplete="off" autocapitalize="characters" value="'+esc(AUTH.code)+'" required><button class="btn ghost" type="submit">Entrar no grupo</button></form><button class="lnk" data-act="logout">Sair da conta</button>');
-  else if(m==='created')h=shell('Grupo criado','Envie este código para quem vai entrar no grupo. A pessoa cria a conta, escolhe “Já tenho um código” e digita o código. Você também encontra o código depois em Ajustes.','<div class="codebox" id="codeShow">'+esc(fmtCode(CASAL&&CASAL.codigo))+'</div><button class="btn ghost full" data-act="copycode" data-code="'+esc(fmtCode(CASAL&&CASAL.codigo))+'">Copiar código</button><button class="btn full" data-act="continue">Continuar</button>');
+  else if(m==='setup')h=shell('Como você quer começar?','Escolha uma opção. Dá para convidar mais gente depois.','<div class="opt"><div class="aopt"><span class="oi">'+ic('user')+'</span><div><b>Sou novo por aqui</b><span>Você cria o seu espaço agora. Se for dividir as contas com alguém, convida a pessoa depois.</span></div></div><button class="btn" data-act="mkcasal">Começar do zero</button></div><form id="authForm" data-m="join" class="opt"><div class="aopt"><span class="oi">'+ic('users')+'</span><div><b>Fui convidado por alguém</b><span>Digite o código que a pessoa te enviou.</span></div></div><input id="aCode" class="cell" style="border:1px solid var(--line);background:var(--surface)" placeholder="XXXXX-XXXXX" autocomplete="off" autocapitalize="characters" value="'+esc(AUTH.code)+'" required><button class="btn ghost" type="submit">Entrar com o código</button></form><button class="lnk" data-act="logout">Sair da conta</button>');
+  else if(m==='created')h=shell('Seu espaço está pronto','Vai dividir as contas com alguém? Envie este código para a pessoa: ela cria a conta, escolhe “Fui convidado por alguém” e digita o código. Vai usar sozinho? Então não precisa do código. Ele também fica em Ajustes.','<div class="codebox" id="codeShow">'+esc(fmtCode(CASAL&&CASAL.codigo))+'</div><button class="btn ghost full" data-act="copycode" data-code="'+esc(fmtCode(CASAL&&CASAL.codigo))+'">Copiar código</button><button class="btn full" data-act="continue">Continuar</button>');
   else if(m==='neterr'){var nm=AUTH.msg||'Não consegui falar com o servidor.',offl=/conexão/i.test(nm);AUTH.msg='';
     h=shell(offl?'Sem conexão':'Não consegui abrir os dados',esc(nm),(AUTH.detail?'<div class="amsg err" style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;overflow-wrap:anywhere">Detalhe técnico: '+esc(AUTH.detail)+'</div>':'')+'<button class="btn full" data-act="retry">Tentar de novo</button>'+(SESSION?'<button class="lnk" data-act="logout">Sair da conta</button>':''))}
   a.innerHTML=h;resendTick()
@@ -1503,14 +1599,14 @@ function vAjustes(){
   '<section class="card"><div class="hd"><div><h2 class="ttl">Cartões</h2><div class="sub">Dia de vencimento de cada fatura e cor do cartão. O limite você define na aba Cartões.</div></div><button class="btn sm" data-act="addcard">'+ic('plus')+'Cartão</button></div>'+
     '<div class="tw"><table><thead><tr><th>Nome</th><th class="r">Vence dia</th><th>Cor</th><th></th></tr></thead><tbody>'+cards+'</tbody></table></div></section>'+
   '<section class="card"><h2 class="ttl">Dados</h2><div class="sub" style="margin-bottom:12px">'+(remote?'As mudanças valem para todo o grupo. ':'')+'Começar do zero apaga tudo o que você cadastrou (renda, lançamentos, cartões, metas e nomes) e volta ao início, como uma conta nova. Seu e-mail e sua senha não mudam.</div>'+
-    (UI.confirmReset?'<div class="acts" style="justify-content:flex-start"><button class="btn danger" data-act="reset2">'+'Sim, apagar tudo e começar do zero'+'</button><button class="btn ghost" data-act="reset0">Cancelar</button></div>':'<div class="acts" style="justify-content:flex-start;flex-wrap:wrap"><button class="btn ghost" data-act="reset1" data-k="zero">Começar do zero</button></div>')+'</section></div>'
+    (UI.confirmReset?'<div class="acts" style="justify-content:flex-start"><button class="btn danger" data-act="reset2">'+'Sim, apagar tudo e começar do zero'+'</button><button class="btn ghost" data-act="reset0">Cancelar</button></div>':'<div class="acts" style="justify-content:flex-start;flex-wrap:wrap"><button class="btn ghost" data-act="reset1" data-k="zero">Começar do zero</button></div>')+'</section><div class="copy">© 2026 Somuxa. Todos os direitos reservados.</div></div>'
 }
 
 /* ---------- render ---------- */
 var NAV=[['geral','home','Visão geral'],['cartoes','card','Cartões'],['lancamentos','list','Contas'],['metas','target','Metas'],['ajustes','gear','Ajustes']];
 var FX=null;
 function render(){
-  applyColors();
+  applyColors();maybeOnb();
   document.getElementById('pairA').innerHTML=LOGO;
   document.getElementById('nav').innerHTML=NAV.map(function(n){return '<button data-act="nav" data-v="'+n[0]+'"'+(UI.view===n[0]?' aria-current="page"':'')+'>'+ic(n[1])+n[2]+'</button>'}).join('');
   var tbh=NAV.filter(function(n){return n[0]!=='ajustes'}).map(function(n){return '<button data-act="nav" data-v="'+n[0]+'"'+(UI.view===n[0]?' aria-current="page"':'')+'>'+ic(n[1])+n[2].replace('Visão geral','Geral')+'</button>'});tbh.splice(2,0,'<button class="tabadd" data-act="add" aria-label="Adicionar lançamento">'+ic('plus')+'</button>');document.getElementById('tabbar').innerHTML=tbh.join('');
@@ -1633,6 +1729,11 @@ document.addEventListener('click',function(e){
   else if(a==='del'){m=getMonth(UI.cur);var dit=null;m.items.forEach(function(i){if(i.id===el.dataset.id)dit=i});m.items=m.items.filter(function(i){return i.id!==el.dataset.id});if(dit&&dit.sid){m.del=m.del||[];if(m.del.indexOf(dit.sid)<0)m.del.push(dit.sid);removeForward(UI.cur,dit.sid)}change()}
   else if(a==='addcard'){openCard()}
   else if(a==='welinc'){openIncome()}
+  else if(a==='onbsel'){onbRead();ONB.n=parseInt(el.dataset.n,10)||2;renderOnb()}
+  else if(a==='onbnext'){ONB.step=2;renderOnb()}
+  else if(a==='onbback'){onbRead();ONB.step=1;renderOnb()}
+  else if(a==='onbskip'){closeOnb();render()}
+  else if(a==='onbdone'){onbFinish()}
   else if(a==='leavegrp'){openLeave()}
   else if(a==='welmode'){openMode(false)}
   else if(a==='mdsel'){MODEST.n=parseInt(el.dataset.n,10)||1;openMode(true)}
