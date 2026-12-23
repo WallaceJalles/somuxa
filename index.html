@@ -182,7 +182,7 @@ svg.ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;str
 @media (max-width:860px){.bills{max-height:46vh;overflow-y:auto;overscroll-behavior:contain}}
 .bill{display:grid;grid-template-columns:minmax(0,1fr);justify-items:start;gap:6px 10px;padding:11px 0;border-top:1px solid var(--line);align-items:center}
 .bill:first-child{border-top:0}
-.bill .nm{font-weight:600;overflow-wrap:break-word}
+.bill .nm{display:block;font-weight:600;overflow-wrap:break-word}
 .bill>*{justify-self:start;min-width:0;max-width:100%}
 .bill .chips{justify-content:flex-start}
 .bill .due{font-size:11.5px;color:var(--muted)}
@@ -353,6 +353,10 @@ html,body{overscroll-behavior-y:none}}
 @keyframes vinL{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
 #view.vr{animation:vinR .28s cubic-bezier(.2,.8,.3,1)}#view.vl{animation:vinL .28s cubic-bezier(.2,.8,.3,1)}
 @media (prefers-reduced-motion:reduce){#view.vr,#view.vl{animation:none}}
+.pis{width:100%;display:flex;flex-direction:column;gap:6px}
+.pi{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;font-size:13.5px}
+.pi>div{min-width:0}.pi span{display:block;overflow-wrap:anywhere}.pi small{display:block;font-size:11.5px;color:var(--muted)}
+.pi b{font-weight:600;white-space:nowrap}
 /* ---- v32: abertura animada + visão pessoal ---- */
 #splash{position:fixed;inset:0;z-index:9999;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .45s ease,transform .45s ease}
 #splash.out{opacity:0;transform:scale(1.04);pointer-events:none}
@@ -1147,7 +1151,22 @@ function renderAuth(){
     h=shell(offl?'Sem conexão':'Não consegui abrir os dados',esc(nm),(AUTH.detail?'<div class="amsg err" style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;overflow-wrap:anywhere">Detalhe técnico: '+esc(AUTH.detail)+'</div>':'')+'<button class="btn full" data-act="retry">Tentar de novo</button>'+(SESSION?'<button class="lnk" data-act="logout">Sair da conta</button>':''))}
   a.innerHTML=h;resendTick()
 }
-function showApp(){document.getElementById('auth').hidden=true;document.getElementById('app').hidden=false;render()}
+function allPaidNow(){
+  try{var bl=bills(getMonth(NOWKEY));if(!bl.length)return false;
+    return bl.every(function(b){return PS().every(function(p){return billSum(b,p)<=0||billPaid(b,p)})})}catch(e){return false}}
+function monthNote(){
+  var old=document.getElementById('fxToast');if(old)old.remove();
+  var q=NOWKEY.split('-'),n=monthAdd(NOWKEY,1).split('-');
+  var tt=document.createElement('div');tt.id='fxToast';tt.className='fxtoast';tt.setAttribute('role','status');
+  tt.textContent=MESES[+q[1]-1]+' está todo pago. Abrimos em '+MESES[+n[1]-1]+'.';document.body.appendChild(tt);
+  setTimeout(function(){tt.classList.add('out');setTimeout(function(){tt.remove()},350)},3200)}
+function openOnMonth(){var adv=allPaidNow();UI.cur=adv?monthAdd(NOWKEY,1):NOWKEY;return adv}
+document.addEventListener('visibilitychange',function(){
+  if(document.hidden){UI.hiddenAt=Date.now();return}
+  if(!UI.hiddenAt||Date.now()-UI.hiddenAt<600000)return;UI.hiddenAt=0;
+  if(document.getElementById('app').hidden||UI.cur!==NOWKEY||!allPaidNow())return;
+  UI.cur=monthAdd(NOWKEY,1);render();monthNote()});
+function showApp(){var adv=false;if(UI.cur===NOWKEY)adv=openOnMonth();document.getElementById('auth').hidden=true;document.getElementById('app').hidden=false;render();if(adv)monthNote()}
 
 function afterAuth(){
   if(!SESSION||!SESSION.user)return;
@@ -1321,7 +1340,12 @@ function vPessoa(){
   var pp=x.g>0?Math.round((x.g-x.pend)/x.g*100):100,rl=x.r>0?Math.round(x.s/x.r*100):0;
   var badge=x.g===0?'<span class="pill">Sem lançamentos</span>':(over?'<span class="pill bad">Faltam '+money(-x.s)+' para fechar o mês</span>':'<span class="pill good">'+rl+'% da renda livre</span>');
   var bl=bills(m).filter(function(b){return billSum(b,k)>0});
-  var list=bl.length?bl.map(function(b){return '<div class="bill"><div style="min-width:0"><div class="nm">'+esc(b.name)+'</div><div class="due">'+(b.dia?'vence dia '+b.dia:'sem dia definido')+'</div></div><div class="chips">'+chip(b,k)+'</div></div>'}).join(''):'<div class="empty">Nada a pagar neste mês.</div>';
+  function instTxt(i){if(i.rec)return 'Todo mês';var tp=totP(i);if(tp<2)return '';var cu=curP(i),left=tp-cu;return 'Parcela '+cu+'/'+tp+' · '+(left>0?(left===1?'falta 1':'faltam '+left):'última parcela')}
+  var list=bl.length?bl.map(function(b){var mine=b.items.filter(function(i){return (i[k]||0)>0});
+    var due=(b.dia?'vence dia '+b.dia:'');
+    var one=b.kind!=='cartao'&&mine.length===1?instTxt(mine[0]):'';
+    var sub=b.kind==='cartao'?'<div class="pis">'+mine.map(function(i){var t=instTxt(i);return '<div class="pi"><div><span>'+esc(i.n||'Sem nome')+'</span>'+(t?'<small>'+t+'</small>':'')+'</div><b class="num">'+money(i[k])+'</b></div>'}).join('')+'</div>':'';
+    return '<div class="bill"><div style="min-width:0"><div class="nm">'+esc(b.name)+'</div>'+((one||due)?'<div class="due">'+[one,due].filter(Boolean).join(' · ')+'</div>':'')+'</div>'+sub+'<div class="chips">'+chip(b,k)+'</div></div>'}).join(''):'<div class="empty">Nada a pagar neste mês.</div>';
   var pStart=(UI.cur>=NOWKEY&&UI.cur<=monthAdd(NOWKEY,23))?NOWKEY:UI.cur,pKeys=[],proj=[],cur=getMonth(pStart).items;
   for(var pi=0;pi<12;pi++){var kk=monthAdd(pStart,pi);pKeys.push(kk);proj.push(S.months[kk]?sum(S.months[kk].items,k):sum(cur,k));cur=carry(cur)}
   var mx=Math.max.apply(null,proj.concat([1])),y0=pStart.split('-')[0];
@@ -1498,7 +1522,7 @@ function vGeral(){
     dayKeys.map(function(d){return '<button data-act="day" data-d="'+d+'" aria-pressed="'+(UI.day===d)+'">'+(d==='—'?'s/ dia':d.padStart(2,'0'))+'<small>'+daySet[d]+(daySet[d]>1?' contas':' conta')+'</small></button>'}).join('');
   var shown=bl.filter(function(b){return UI.day==='all'||(b.dia==null?'—':String(b.dia))===UI.day});
   var pendTotal=0,pendN=0;bl.forEach(function(b){var any=false;PS().forEach(function(p){if(billSum(b,p)>0&&!billPaid(b,p)){pendTotal+=billSum(b,p);any=true}});if(any)pendN++});
-  var list=shown.length?shown.map(function(b){return '<div class="bill"><div style="min-width:0"><div class="nm">'+esc(b.name)+'</div><div class="due">'+(b.dia?'vence dia '+b.dia:'sem dia definido')+'</div></div><div class="chips">'+PS().map(function(p){return chip(b,p)}).join('')+'</div></div>'}).join(''):'<div class="empty">Nada a pagar neste mês.</div>';
+  var list=shown.length?shown.map(function(b){return '<div class="bill"><div style="min-width:0"><div class="nm">'+esc(b.name)+'</div>'+(b.dia?'<div class="due">vence dia '+b.dia+'</div>':'')+'</div><div class="chips">'+PS().map(function(p){return chip(b,p)}).join('')+'</div></div>'}).join(''):'<div class="empty">Nada a pagar neste mês.</div>';
 
   var cardsHtml=S.cards.length?'<div class="faces">'+S.cards.map(function(cd){return face(cd)}).join('')+'</div>':'<div class="empty">Nenhum cartão cadastrado. Adicione na aba Cartões.</div>';
 
